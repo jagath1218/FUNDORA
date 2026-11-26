@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ project['title'] }} - Fundora</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <a class="logo" href="{{ url_for('home') }}">Fundora</a>
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('create_project') }}">Create Project</a>
+    </nav>
+</header>
+
+<main class="form-container">
+    <span class="category">{{ project['category'] }}</span>
+
+    <h1>{{ project['title'] }}</h1>
+
+    <p>{{ project['description'] }}</p>
+
+    <h3>Funding Progress</h3>
+    <progress class="progress-bar" value="{{ percentage }}" max="100"></progress>
+
+ 
+
+    <p><strong>Raised:</strong> ₹{{ "%.2f"|format(project['raised']) }}</p>
+    <p><strong>Goal:</strong> ₹{{ "%.2f"|format(project['goal']) }}</p>
+    <p><strong>Progress:</strong> {{ percentage }}%</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <h3>Support This Project</h3>
+
+    <form method="POST" action="{{ url_for('support_project', project_id=project['id']) }}">
+        <label>Contribution Amount (₹)</label>
+        <input type="number" name="amount" min="1" step="0.01" required>
+        <button type="submit">Contribute (Demo)</button>
+    </form>
+
+    <a href="{{ url_for('home') }}">Back to Projects</a>
+</main>
+
+</body>
+</html>

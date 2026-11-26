@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Project - Fundora</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <a class="logo" href="{{ url_for('home') }}">Fundora</a>
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('login') }}">Login</a>
+    </nav>
+</header>
+
+<main class="form-container">
+    <h1>Create Your Project</h1>
+    <p>Share your idea with the Fundora community.</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST">
+        <label>Project Name</label>
+        <input type="text" name="title" required>
+
+        <label>Project Description</label>
+        <textarea name="description" rows="5" required></textarea>
+
+        <label>Funding Goal (₹)</label>
+        <input type="number" name="goal" min="1" step="0.01" required>
+
+        <label>Category</label>
+        <select name="category" required>
+            <option value="Technology">Technology</option>
+            <option value="Education">Education</option>
+            <option value="Environment">Environment</option>
+            <option value="Health">Health</option>
+            <option value="Art">Art</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <button type="submit">Submit Project</button>
+    </form>
+
+    <a href="{{ url_for('home') }}">Back to Home</a>
+</main>
+
+</body>
+</html>

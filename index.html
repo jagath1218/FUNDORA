@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fundora - Crowdfunding Platform</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <a class="logo" href="{{ url_for('home') }}">Fundora</a>
+
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('create_project') }}">Create Project</a>
+
+        {% if session.get('user_id') %}
+            <span>Welcome, {{ session.get('username') }}</span>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        {% else %}
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}">Register</a>
+        {% endif %}
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Turn Your Ideas Into Reality</h1>
+    <p>Discover projects, support creative ideas, and make a difference.</p>
+    <a class="btn" href="{{ url_for('create_project') }}">Start a Project</a>
+</section>
+
+<main class="container">
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <h2>Explore Projects</h2>
+
+    <form class="filter-form" method="GET" action="{{ url_for('home') }}">
+        <input
+            type="text"
+            name="search"
+            placeholder="Search projects..."
+            value="{{ search_query }}"
+        >
+
+        <select name="category">
+            <option value="All Categories">All Categories</option>
+
+            {% for item in categories %}
+                <option value="{{ item }}"
+                    {% if selected_category == item %}selected{% endif %}>
+                    {{ item }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Search</button>
+    </form>
+
+    <div class="project-grid">
+
+        {% for project in projects %}
+            <div class="project-card">
+                <span class="category">{{ project['category'] }}</span>
+
+                <h3>{{ project['title'] }}</h3>
+
+                <p>{{ project['description'] }}</p>
+
+                <p><strong>Goal:</strong> ₹{{ "%.2f"|format(project['goal']) }}</p>
+                <p><strong>Raised:</strong> ₹{{ "%.2f"|format(project['raised']) }}</p>
+
+                <a class="btn" href="{{ url_for('project_detail', project_id=project['id']) }}">
+                    View Project
+                </a>
+            </div>
+        {% else %}
+            <p>No projects found. Try another search or create a project!</p>
+        {% endfor %}
+
+    </div>
+</main>
+
+<footer>
+    <p>© 2026 Fundora | UVCE Mini Project</p>
+</footer>
+
+</body>
+</html>
